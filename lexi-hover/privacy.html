@@ -27,16 +27,16 @@
 <nav><a href="./">Kenning</a> · Privacy policy</nav>
 
 <h1>Kenning — Privacy Policy</h1>
-<p class="meta">Effective 2026-09-27, revised 2026-11-28. Applies to version 0.7.0 and later of Kenning, which was called Lexi Hover up to version 0.7.0, and to every version of <a href="#windows">Kenning for Windows</a>.</p>
+<p class="meta">Effective 2026-09-27, revised 2026-11-30. Applies to version 0.7.0 and later of Kenning, which was called Lexi Hover up to version 0.7.0, and to every version of <a href="#windows">Kenning for Windows</a>.</p>
 
-<p>Kenning is a browser extension that shows a dictionary card when you hold Alt and point at an English word, underlines words you may not know, and keeps a word list on your device. It has no account, no analytics and no server of its own. Kenning for Windows brings the same card to every program on your computer; what it sends and keeps is described in <a href="#windows">its own section</a> below.</p>
+<p>Kenning is a browser extension that shows a dictionary card when you hold Alt and point at an English word, underlines words you may not know, and keeps a word list on your device. It has no account and no analytics. Its one server of its own runs the practice conversation (versions after 0.8.6), described below, and keeps no text. Kenning for Windows brings the same card to every program on your computer; what it sends and keeps is described in <a href="#windows">its own section</a> below.</p>
 
 <h2>The short version</h2>
 <ul>
-  <li><strong>Nothing about you is collected.</strong> No account, no e-mail, no identifier, no analytics, no crash reporting, no telemetry.</li>
+  <li><strong>Nothing about you is collected.</strong> No account, no e-mail, no analytics, no crash reporting, no telemetry. The one identifier is a random install id, made only if you start a practice conversation, so that Kenning's server can count your free sessions.</li>
   <li><strong>A single word leaves your browser when you look one up.</strong> It goes to a public dictionary service and a public translation service, and to nothing else. Pressing the speaker asks for that word's pronunciation file too — in versions after 0.8.1, from Kenning's own files on GitHub Pages first.</li>
-  <li><strong>Everything you save stays on your device</strong> — your word list, your saved sentences, your reading list, your study history and your settings.</li>
-  <li><strong>Two optional features send more, and each one is off until you set it up yourself</strong> with something only you can provide: a server you deployed, or an API credential of your own.</li>
+  <li><strong>Everything you save stays on your device</strong> — your word list, your saved sentences, your reading list, your study history and your settings — except the 3 to 6 saved words, with one sentence each, that a practice conversation you start sends.</li>
+  <li><strong>Three features send more, and none of them sends anything until you ask.</strong> Two are off until you set them up with something only you can provide: a server you deployed, or an API credential of your own. The third, the practice conversation, sends nothing until you press <strong>Start practice</strong>.</li>
 </ul>
 
 <h2>What leaves your browser, and when</h2>
@@ -54,7 +54,7 @@
 <ul>
   <li>The pages you visit, their addresses, their titles or their content.</li>
   <li>Your browsing history.</li>
-  <li>Your word list, saved sentences, reading list and study history — unless you turn on sync, described below.</li>
+  <li>Your word list, saved sentences, reading list and study history — unless you turn on sync, described below. A practice conversation sends the 3 to 6 words it uses, with one sentence each, and never the list.</li>
   <li>Any word the extension underlines. Underlining is graded against a dictionary bundled inside the extension; it reads every word on the page and transmits none of them.</li>
   <li>Paragraph translation, which uses your browser's own on-device translator and has no online fallback.</li>
   <li>The sentence you translate with the 文A button on a word card while no AI credentials are saved (versions after 0.7.0): that button then uses the same on-device translator.</li>
@@ -64,20 +64,23 @@
   <li>A word you type into <strong>Look up a word</strong> in the toolbar popup (versions after 0.7.0). It is answered from the dictionary bundled inside the extension, and for a language other than Chinese by your browser’s own translator on this computer, and nothing else — so a word that dictionary lacks is reported as not found rather than sent anywhere.</li>
 </ul>
 
-<h2>The two optional features that send more</h2>
-<p>Both are off when you install the extension, and neither can be turned on by accident: each needs you to paste something into the extension's settings.</p>
+<h2>The three features that send more</h2>
+<p>All three are off when you install the extension, and none can be turned on by accident: the first two need you to paste something into the extension's settings, and the third sends nothing until you press its button.</p>
 <p><strong>Sync.</strong> If you deploy a sync server of your own and paste its address into the word list page, your word list is sent to that server <strong>encrypted in your browser</strong> with a key derived from a code that never leaves your device. The server stores an opaque id, a version number and bytes it cannot read. There is no account; whoever holds your code can read the list, and nobody can recover it for you. Sync runs about a minute after you file a word and every half hour otherwise, or only when you press <strong>Sync now</strong> if you turn the automatic option off.</p>
 <p><strong>Sentence translation by an AI model (the 文A button on a word card).</strong> If you paste a Cloudflare account id and an API token of your own into the popup, pressing that button sends <strong>the word and the one sentence it appeared in</strong> — nothing else — to <code>api.cloudflare.com</code> (Workers AI), under Cloudflare's terms. The sentence is capped at 400 characters. The token is sent in a request header, stored only on your device, and never given to any web page. The answer is kept in memory while the browser is open and discarded when it closes. Without these credentials the same button translates the sentence on your device and sends nothing (versions after 0.7.0; in 0.7.0 the button is not shown without them).</p>
+<p><strong>The practice conversation (versions after 0.8.6).</strong> The Review tab of the word list page offers a short conversation in English that asks you to use the words you saved, and corrects your mistakes with a reason in your <strong>Translate to</strong> language. When you press <strong>Start practice</strong>, and on every turn after it, this goes to Kenning's own server at <code>api.kenningreader.com</code>: 3 to 6 of your saved words with the one sentence you met each in (up to 300 characters), every line you type in that conversation (up to 240 characters each), the model's earlier answers in it, your <strong>Translate to</strong> language, and a random install id made the first time you practise. The server passes the words, the sentences and the conversation to Cloudflare Workers AI, which writes the answer, under Cloudflare's terms. The server keeps no text. It stores how many sessions and turns each install id has used today, with the id kept as a one-way hash, and clears them when the day changes (at its first request after midnight UTC); and for 62 days, daily totals of turns and tokens with no identifier. It sees the IP address each request comes from and uses it, in memory only, to slow down too many requests in a minute. It runs on a computer rented from Contabo in the European Union. The conversation itself is kept only in the open page and is gone when you close it. Your word list, its schedule, your kept sentences and your reading list are never sent. Free practice is two sessions a day.</p>
+<p><strong>With a Kenning Pro licence key.</strong> Kenning Pro is a yearly subscription sold by <a href="https://polar.sh/legal/privacy">Polar</a>, which takes the payment and your e-mail under its own terms and gives you a licence key. If you paste that key into the Review tab, each turn carries the key, in a request header, instead of the install id, and the same words, sentences and conversation as above. Kenning's server asks Polar whether the key is still paid, keeps a one-way hash of the key with this month's count of turns and their cost, and passes the words, the sentences and the conversation to OpenAI instead of Cloudflare, asking OpenAI not to store them. OpenAI may still keep them for up to 30 days to check for abuse, under <a href="https://openai.com/policies/privacy-policy/">its own terms</a>. The key is stored on your device, in the extension's settings, and never given to a web page.</p>
 
 <h2>What is stored on your device</h2>
 <p>All of it is in the browser's extension storage, which is removed when you uninstall:</p>
 <ul>
-  <li>Settings, including any API key or sync code you entered.</li>
+  <li>Settings, including any API key, sync code or Kenning Pro licence key you entered.</li>
   <li>Your word list, with up to two sentences per word and the page each came from. Page addresses are stored as origin and path only — the query string and fragment, which is where session tokens and tracking ids live, are dropped before anything is written.</li>
   <li>Sentences you kept, with the page's origin, path and title.</li>
   <li>Pages and documents you saved to the reading list (text only, no images or scripts).</li>
   <li>Your study log: how many words were filed and graded on each day, and nothing else.</li>
   <li>Lookup results, for 30 days.</li>
+  <li>A random install id, if you have started a practice conversation (versions after 0.8.6).</li>
 </ul>
 <p>The extension deliberately does not use the browser's own account-backed sync storage.</p>
 
@@ -97,7 +100,7 @@
 </table>
 
 <h2 id="windows">Kenning for Windows</h2>
-<p>Kenning for Windows is a separate program: hold Alt over an English word in any program on your computer and the same dictionary card opens. Like the extension it has no account, no analytics, no crash reporting and no server of its own, and it shares nothing with the extension except what you move between them yourself — with <strong>Export the word list…</strong> and the extension’s <strong>Import…</strong>, or the other way round, or through a sync server of your own.</p>
+<p>Kenning for Windows is a separate program: hold Alt over an English word in any program on your computer and the same dictionary card opens. Like the extension it has no account, no analytics and no crash reporting; it has no practice conversation, so it reaches no server of Kenning's own; and it shares nothing with the extension except what you move between them yourself — with <strong>Export the word list…</strong> and the extension’s <strong>Import…</strong>, or the other way round, or through a sync server of your own.</p>
 
 <h3>What leaves your computer, and when</h3>
 <p>Pointing at a word sends nothing: the card is answered from a dictionary inside the program. Everything below happens only when you press a button for it, and the last four only after you have set them up yourself.</p>
@@ -129,13 +132,13 @@
 <p><strong>Export the word list…</strong> writes a copy wherever you choose, and the practice sheet and flashcards are written wherever you save them.</p>
 
 <h2>Third parties</h2>
-<p>The services named above receive the words you look up under their own privacy terms: <a href="https://dictionaryapi.dev/">dictionaryapi.dev</a>, <a href="https://mymemory.translated.net/doc/">MyMemory</a>, and, only if you set them up, <a href="https://www.deepl.com/privacy">DeepL</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. Besides a sync server of your own, Kenning for Windows uses only GitHub Pages, for pronunciation files, and Cloudflare, if you set it up. Kenning's pronunciation files and the page a removal opens are served by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> and its form is hosted by <a href="https://tally.so/help/privacy-policy">Tally</a>. Kenning does not sell, share or otherwise use any data for purposes other than the feature you triggered.</p>
+<p>The services named above receive the words you look up under their own privacy terms: <a href="https://dictionaryapi.dev/">dictionaryapi.dev</a>, <a href="https://mymemory.translated.net/doc/">MyMemory</a>, and, only if you set them up, <a href="https://www.deepl.com/privacy">DeepL</a> and <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a>. A practice conversation goes to Kenning's server, hosted by Contabo, and on to Cloudflare Workers AI, or with a Kenning Pro key to <a href="https://openai.com/policies/privacy-policy/">OpenAI</a>, the key being checked with <a href="https://polar.sh/legal/privacy">Polar</a>, which sells it. Besides a sync server of your own, Kenning for Windows uses only GitHub Pages, for pronunciation files, and Cloudflare, if you set it up. Kenning's pronunciation files and the page a removal opens are served by <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub Pages</a> and its form is hosted by <a href="https://tally.so/help/privacy-policy">Tally</a>. Kenning does not sell, share or otherwise use any data for purposes other than the feature you triggered.</p>
 
 <h2>Limited use</h2>
-<p>Kenning's use of the data it handles follows the Chrome Web Store User Data Policy, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>. That data is used only to do what you see Kenning do: look words up, translate and pronounce them, underline them, and keep what you save. It is not sold and it is not used for advertising. None of it reaches Kenning's author, except what you choose to type into the form that opens when you remove Kenning.</p>
+<p>Kenning's use of the data it handles follows the Chrome Web Store User Data Policy, including the <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Limited Use requirements</a>. That data is used only to do what you see Kenning do: look words up, translate and pronounce them, underline them, keep what you save, and hold the practice conversations you start. It is not sold and it is not used for advertising. None of it reaches Kenning's author, except the practice conversations you start, which pass through Kenning's server and are not kept there, and what you choose to type into the form that opens when you remove Kenning.</p>
 
 <h2>Children</h2>
-<p>The extension does not collect personal data from anyone, including children.</p>
+<p>The extension asks no one for personal data, including children. What you type in a practice conversation passes through Kenning's server and Cloudflare and is not kept by Kenning.</p>
 
 <h2>Changes</h2>
 <p>If a future version sends anything new anywhere, this policy and the extension's own README change in the same release, and the version number at the top of this page is updated.</p>
