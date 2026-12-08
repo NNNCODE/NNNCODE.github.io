@@ -6,19 +6,24 @@
 <title>Kenning — Hover Dictionary for English Learners</title>
 <meta name="description" content="Hold Alt and point at any English word for its pronunciation, meaning and a translation — a hover dictionary for English learners.">
 <style>
-  :root { color-scheme: light dark; --ink: #1c1c1e; --paper: #fff; --rule: #d9d9de; --muted: #5c5c66; --link: #3b4bd6; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #e6e6ea; --paper: #17171a; --rule: #35353b; --muted: #a0a0aa; --link: #9aa4ff; } }
+  /* White paper and black ink, as the extension's pages since 2026-12-08 (docs/design.md, Colours). */
+  :root { color-scheme: light dark; --ink: #161616; --paper: #fff; --rule: #e6e6e3; --muted: #6a6a68; --link: #2c6e57;
+          --serif: "Sitka Heading", Georgia, Cambria, "Times New Roman", serif; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececea; --paper: #1f1f1e; --rule: #303030; --muted: #9b9b97; --link: #6cc3a0; } }
   html { background: var(--paper); }
   body { margin: 0 auto; padding: 48px 16px 64px; max-width: 680px; color: var(--ink); background: var(--paper);
-         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
-  h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
-  h2 { font-size: 20px; margin: 36px 0 8px; }
+         font: 17px/1.6 "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
+  h1 { font: 400 36px/1.2 var(--serif); margin: 0 0 8px; }
+  h2 { font-size: 20px; font-weight: 600; margin: 36px 0 8px; }
   p.lead { font-size: 19px; color: var(--muted); margin: 0 0 20px; }
-  a { color: var(--link); }
+  a { color: var(--link); text-underline-offset: 0.16em; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px;
+                    box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 17%, transparent); }
   p.install { margin: 0 0 28px; }
-  p.install a { display: inline-block; padding: 8px 20px; border-radius: 6px; background: var(--link); color: var(--paper); font-weight: 600; text-decoration: none; }
-  p.install a:hover { text-decoration: underline; }
-  p.install a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  /* The page's one primary button: a pill in the text colour, as the sign-in page's. */
+  p.install a { display: inline-block; padding: 9px 22px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
+  p.install a:hover { background: color-mix(in srgb, var(--ink) 84%, var(--paper)); }
+  p.install a:focus-visible { border-radius: 999px; }
   ul { padding-left: 22px; }
   li { margin: 6px 0; }
   kbd { font: 0.9em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; }
