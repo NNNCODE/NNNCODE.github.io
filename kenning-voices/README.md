@@ -2,7 +2,8 @@
 
 Pronunciation files for [Kenning](https://chromewebstore.google.com/detail/khkapaoajbgmlnhobbmfekdlibkadaep),
 a hover dictionary for people learning English. There is one file for each word in Kenning's
-built-in dictionary — 58,226 words — and each was read once by
+built-in dictionary — 58,226 words — and, since 2026-12-11, one for each of the 42,996 forms the
+dictionary maps to one of them (*ran*, *years*, *were*), said as themselves. Each was read once by
 [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) in the voice `af_heart`.
 
 ## The files
@@ -13,7 +14,7 @@ built-in dictionary — 58,226 words — and each was read once by
 - The quiet before and after each word is trimmed to 40 ms and 80 ms.
 - An apostrophe is written `_27`: `ain't` is `ain_27t.opus`. A hyphen stays as it is.
 - Each file was decoded back by the browser that encoded it before it was kept.
-  `af_heart-24k/render.json` records how the files were made.
+  `af_heart-24k/render.json` records how the words' files were made, `render-forms.json` the forms'.
 
 ## How Kenning uses them
 

@@ -1,0 +1,56 @@
+{
+ "finished": "2026-12-11T13:07:51.980Z",
+ "voice": "af_heart",
+ "bitrate": 24000,
+ "device": "webgpu",
+ "dtype": "fp32",
+ "kokoro": "kokoro-js 1.2.1, onnx-community/Kokoro-82M-v1.0-ONNX",
+ "forms": 42996,
+ "formsWithAFile": 42996,
+ "howTheyWereRead": [
+  {
+   "run": "one run, on the laptop's Intel Iris Xe (it was not told to use the RTX 4090), stopped by hand",
+   "written": 16182
+  },
+  {
+   "run": "a trial of 60 on the RTX 4090",
+   "written": 60
+  },
+  {
+   "run": "part 1 of 4 side by side on the RTX 4090",
+   "asked": 6689,
+   "written": 6689,
+   "failed": 0,
+   "seconds": 2134,
+   "renderMsMedian": 289
+  },
+  {
+   "run": "part 2 of 4 side by side on the RTX 4090",
+   "asked": 6689,
+   "written": 6689,
+   "failed": 0,
+   "seconds": 2154,
+   "renderMsMedian": 290
+  },
+  {
+   "run": "part 3 of 4 side by side on the RTX 4090",
+   "asked": 6688,
+   "written": 6688,
+   "failed": 0,
+   "seconds": 2152,
+   "renderMsMedian": 288
+  },
+  {
+   "run": "part 4 of 4 side by side on the RTX 4090",
+   "asked": 6688,
+   "written": 6688,
+   "failed": 0,
+   "seconds": 2148,
+   "renderMsMedian": 288
+  }
+ ],
+ "failed": 0,
+ "averageBytes": 2564,
+ "totalMegabytes": 110.3,
+ "filesInFolder": 101222
+}
