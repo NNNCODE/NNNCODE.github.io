@@ -6,34 +6,40 @@
 <title>Kenning — Privacy Policy</title>
 <meta name="description" content="What Kenning sends, what it keeps on your device, and why each permission exists.">
 <style>
-  /* White paper and black ink, as the extension's pages since 2026-12-08 (docs/design.md, Colours). */
-  :root { color-scheme: light dark; --ink: #161616; --paper: #fff; --rule: #e6e6e3; --muted: #6a6a68; --link: #2c6e57;
-          --serif: "Sitka Heading", Georgia, Cambria, "Times New Roman", serif; }
-  @media (prefers-color-scheme: dark) { :root { --ink: #ececea; --paper: #1f1f1e; --rule: #303030; --muted: #9b9b97; --link: #6cc3a0; } }
-  html { background: var(--paper); }
-  body { margin: 0 auto; padding: 32px 16px 64px; max-width: 760px; color: var(--ink); background: var(--paper);
-         font: 16px/1.6 "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif; }
-  h1 { font: 400 30px/1.25 var(--serif); margin: 0 0 4px; }
-  h2 { font-size: 20px; font-weight: 600; margin: 36px 0 8px; }
-  p.meta { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--link); text-underline-offset: 0.16em; }
-  a:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; border-radius: 2px;
-                    box-shadow: 0 0 0 2px color-mix(in srgb, var(--link) 17%, transparent); }
-  code { font: 0.92em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-  table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 15px; }
-  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-top: 1px solid var(--rule); }
-  th { border-top: 0; color: var(--muted); font-weight: 600; }
-  li { margin: 4px 0; }
-  nav { margin: 0 0 24px; font-size: 15px; }
+  /* kenningreader.com's look since 2026-12-20 (web/styles.css): light paper, the card's green, a
+     serif for headings, one reading column; the system's dark mode followed. */
+  :root { color-scheme: light dark; --ink: #161616; --paper: #fbfbf9; --rule: rgba(22, 22, 22, 0.1); --muted: #5b5954; --link: #1c5340;
+          --serif: "New York", ui-serif, "Iowan Old Style", Charter, "Sitka Heading", Georgia, serif; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececea; --paper: #121211; --rule: rgba(236, 236, 234, 0.12); --muted: #a3a29d; --link: #8bd8b8; } }
+  html { background: var(--paper); -webkit-text-size-adjust: 100%; }
+  body { margin: 0 auto; padding: 40px 24px 96px; max-width: 680px; color: var(--ink); background: var(--paper);
+         font: 17px/1.65 system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+         -webkit-font-smoothing: antialiased; }
+  h1 { font: 600 clamp(2.2rem, 6vw, 3.2rem)/1.1 var(--serif); letter-spacing: -0.02em; margin: 40px 0 12px; }
+  h2 { font: 600 1.45rem/1.25 var(--serif); letter-spacing: -0.01em; margin: 2.2em 0 0.6em; }
+  h3 { font: 600 1.12rem/1.3 var(--serif); margin: 1.6em 0 0.4em; }
+  p.meta { color: var(--muted); font-size: 0.92rem; margin: 0 0 40px; }
+  a { color: var(--ink); text-decoration-color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-color: currentColor; }
+  a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+  code { font: 0.9em ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0 24px; font-size: 0.92rem; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 600; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  ul, ol { padding-left: 1.3em; }
+  li { margin: 0.4em 0; }
+  nav { margin: 0; font-size: 0.94rem; color: var(--muted); }
+  nav a { font: 600 1.05rem var(--serif); text-decoration: none; margin-right: 4px; }
+  ::selection { background: var(--link); color: var(--paper); }
 </style>
 </head>
 <body>
 <nav><a href="./">Kenning</a> · Privacy policy</nav>
 
 <h1>Kenning — Privacy Policy</h1>
-<p class="meta">Effective 2026-09-27, revised 2026-12-20. Applies to version 0.7.0 and later of Kenning, which was called Lexi Hover up to version 0.7.0, to every version of <a href="#windows">Kenning for Windows</a>, to <a href="#mac">Kenning for Mac</a>, which is not released yet, and to <a href="#vscode">Kenning for VS Code</a>.</p>
+<p class="meta">Effective 2026-09-27, revised 2026-12-20. Applies to version 0.7.0 and later of Kenning, which was called Lexi Hover up to version 0.7.0, to every version of <a href="#windows">Kenning for Windows</a>, to every version of <a href="#mac">Kenning for Mac</a>, and to <a href="#vscode">Kenning for VS Code</a>.</p>
 
-<p>Kenning is a browser extension that shows a dictionary card when you hold Alt and point at an English word, underlines words you may not know, and keeps a word list on your device. It has no analytics, and nothing that runs on your device needs an account. What Kenning's own server computes does (versions after 0.8.6) — a word explained in its sentence, a spoken round with an AI tutor, and practice — and that account is an e-mail address with no password, described below. The server keeps the address and no text. Kenning for Windows brings the same card to every program on your computer; what it sends and keeps is described in <a href="#windows">its own section</a> below. Kenning for Mac, not released yet, does the same on a Mac, and has <a href="#mac">its own section</a> too.</p>
+<p>Kenning is a browser extension that shows a dictionary card when you hold Alt and point at an English word, underlines words you may not know, and keeps a word list on your device. It has no analytics, and nothing that runs on your device needs an account. What Kenning's own server computes does (versions after 0.8.6) — a word explained in its sentence, a spoken round with an AI tutor, and practice — and that account is an e-mail address with no password, described below. The server keeps the address and no text. Kenning for Windows brings the same card to every program on your computer; what it sends and keeps is described in <a href="#windows">its own section</a> below. Kenning for Mac does the same on a Mac, and has <a href="#mac">its own section</a> too.</p>
 
 <h2>The short version</h2>
 <ul>
@@ -166,7 +172,7 @@
 <p><strong>Export the word list…</strong> writes a copy wherever you choose, and the practice sheet and flashcards are written wherever you save them.</p>
 
 <h2 id="mac">Kenning for Mac</h2>
-<p>Kenning for Mac is a separate program, not released yet: hold Option over an English word in any program on your Mac and the same dictionary card opens. It has no analytics and no crash reporting, and only two things it does need an account: <strong>Explain this word here</strong> on a card, and a spoken round with an AI tutor in <strong>Talk…</strong>, from Kenning’s icon in the menu bar. Those two and <strong>Account…</strong> beside it, which signs you in to a Kenning account, are all that reach Kenning's own server, and only on a press.</p>
+<p>Kenning for Mac is a separate program, downloaded from <code>kenningreader.com/mac</code>: hold Option over an English word in any program on your Mac and the same dictionary card opens. It has no analytics and no crash reporting, and only two things it does need an account: <strong>Explain this word here</strong> on a card, and a spoken round with an AI tutor in <strong>Talk…</strong>, from Kenning’s icon in the menu bar. Those two and <strong>Account…</strong> beside it, which signs you in to a Kenning account, are all that reach Kenning's own server, and only on a press.</p>
 
 <h3>What leaves your Mac, and when</h3>
 <p>Pointing at a word sends nothing: the card is answered from a dictionary inside the program. Nothing leaves your Mac but what this table names, each on a press, except three that then go on by themselves — sync, once you have set it up; the question whether a sign-in mail was answered, while one is out; and a spoken round, until it ends — and one that needs no press: the question, once a day, whether a newer version is out.</p>
